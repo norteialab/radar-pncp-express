@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radar PNCP Express — Licitações Abertas Mastigadas no Seu WhatsApp</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #263248;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-dark: #059669;
+      --warn: #f59e0b;
+      --blue: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.92);
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(8px);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; }
+    .brand-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    .nav-links { display: flex; gap: 20px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 0.92rem;
+      border: none; cursor: pointer; text-decoration: none; transition: 0.18s ease;
+    }
+    .btn-primary { background: var(--accent); color: #052e16; }
+    .btn-primary:hover { background: #34d399; transform: translateY(-1px); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero {
+      padding: 56px 0 36px;
+      display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 32px; align-items: center;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(16, 185, 129, 0.12); color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 16px; }
+    .hero p { color: var(--muted); font-size: 1.05rem; max-width: 600px; margin-bottom: 24px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .kpi-panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    }
+    .kpi { background: var(--surface-2); border-radius: 12px; padding: 14px; }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-value { font-size: 1.45rem; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .kpi-value.green { color: var(--accent); }
+    .kpi-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+    .section { padding: 34px 0; }
+    .section-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .section-header h2 { font-size: 1.45rem; letter-spacing: -0.02em; }
+    .section-header p { color: var(--muted); font-size: 0.92rem; }
+
+    .filters {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; display: grid; grid-template-columns: 2fr 1.2fr 0.8fr 1.1fr auto; gap: 12px;
+      margin-bottom: 18px;
+    }
+    input, select {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 9px; padding: 10px 12px; font-size: 0.9rem; width: 100%;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--accent); }
+
+    .cards { display: grid; gap: 12px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; display: grid; grid-template-columns: 1fr auto; gap: 16px;
+      transition: border-color 0.15s ease;
+    }
+    .card:hover { border-color: #3b4d6b; }
+    .card-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .pill {
+      font-size: 0.75rem; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    }
+    .pill.nicho { background: rgba(56, 189, 248, 0.12); color: var(--blue); border-color: rgba(56, 189, 248, 0.3); }
+    .pill.mod { background: rgba(16, 185, 129, 0.12); color: var(--accent); border-color: rgba(16, 185, 129, 0.3); }
+    .pill.prazo { background: rgba(245, 158, 11, 0.12); color: var(--warn); border-color: rgba(245, 158, 11, 0.3); }
+    .card h3 { font-size: 1rem; margin-bottom: 6px; color: #fff; }
+    .card-obj { color: var(--muted); font-size: 0.9rem; margin-bottom: 8px; }
+    .card-right { text-align: right; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; min-width: 180px; }
+    .price { font-size: 1.15rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .price-label { font-size: 0.74rem; color: var(--muted); }
+    .card-actions { display: flex; gap: 8px; margin-top: 10px; }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 16px; }
+    .plan {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .plan.featured { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.25); }
+    .plan h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .plan-price { font-size: 2rem; font-weight: 800; margin: 10px 0; font-variant-numeric: tabular-nums; }
+    .plan-price span { font-size: 0.9rem; font-weight: 400; color: var(--muted); }
+    .plan ul { list-style: none; margin: 14px 0 22px; display: grid; gap: 8px; color: var(--muted); font-size: 0.92rem; }
+    .plan ul li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+
+    .lead-box {
+      background: linear-gradient(135deg, #0f172a 0%, #064e3b 100%);
+      border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 18px; padding: 28px;
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: center;
+    }
+    .lead-form { display: grid; gap: 10px; }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: var(--accent); color: #052e16;
+      padding: 12px 18px; border-radius: 10px; font-weight: 700; display: none; z-index: 50;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    footer { border-top: 1px solid var(--border); padding: 26px 0; color: var(--muted); font-size: 0.85rem; margin-top: 40px; }
+
+    @media (max-width: 900px) {
+      .hero, .lead-box { grid-template-columns: 1fr; }
+      .filters { grid-template-columns: 1fr; }
+      .card { grid-template-columns: 1fr; }
+      .card-right { align-items: flex-start; text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="brand-dot"></span> Radar PNCP Express</div>
+      <div class="nav-links">
+        <a href="#radar">Radar ao Vivo</a>
+        <a href="#planos">Planos</a>
+        <a href="#teste" class="btn btn-primary">Testar 14 Dias Grátis</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="badge">● Versão Beta • Dados públicos da API oficial do PNCP</div>
+        <h1>Acompanhe licitações abertas do PNCP filtradas por nicho e estado, sem pagar mensalidades caras.</h1>
+        <p>Nosso coletor consulta diariamente a API pública do Portal Nacional de Contratações Públicas (Pregões Eletrônicos e Dispensas abertas), organiza por segmento civil e disponibiliza os links oficiais de forma simples para pequenas empresas.</p>
+        <div class="hero-actions">
+          <a href="#radar" class="btn btn-primary">Explorar Radar Gratuito Agora</a>
+          <a href="#planos" class="btn btn-outline">Ver Como Funciona o Beta</a>
+        </div>
+      </div>
+      <div class="kpi-panel">
+        <div class="kpi">
+          <div class="kpi-label">Editais Capturados</div>
+          <div class="kpi-value green" id="kpiTotal">--</div>
+          <div class="kpi-sub">Com prazo aberto agora</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Volume Estimado</div>
+          <div class="kpi-value" id="kpiValor">--</div>
+          <div class="kpi-sub">Nesta amostra ativa</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Última Varredura</div>
+          <div class="kpi-value" style="font-size:1.05rem" id="kpiData">--</div>
+          <div class="kpi-sub">API Oficial PNCP</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Economia vs. Mercado</div>
+          <div class="kpi-value green">Até 70%</div>
+          <div class="kpi-sub">Sem fidelidade anual</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="radar">
+      <div class="section-header">
+        <div>
+          <h2>Radar Ao Vivo — Oportunidades Abertas</h2>
+          <p>Teste gratuitamente filtrando por produto, nicho, estado ou modalidade. Clique em "Copiar resumo WhatsApp" para ver como o alerta chega ao assinante.</p>
+        </div>
+        <div id="contadorResultados" style="color: var(--accent); font-weight: 700; font-size: 0.92rem;"></div>
+      </div>
+
+      <div class="filters">
+        <input type="text" id="buscaTexto" placeholder="Buscar palavra-chave (ex.: notebook, limpeza, merenda, ar condicionado...)" />
+        <select id="filtroNicho"><option value="">Todos os nichos</option></select>
+        <select id="filtroUF"><option value="">Todas as UFs</option></select>
+        <select id="filtroModalidade">
+          <option value="">Todas modalidades</option>
+          <option value="Pregão">Pregão Eletrônico</option>
+          <option value="Dispensa">Dispensa de Licitação</option>
+        </select>
+        <button class="btn btn-outline" id="btnLimpar">Limpar</button>
+      </div>
+
+      <div class="cards" id="listaCards">
+        <div class="card"><div>Carregando oportunidades oficiais do PNCP...</div></div>
+      </div>
+    </section>
+
+    <section class="section" id="planos">
+      <div class="section-header">
+        <div>
+          <h2>Transparência Total — Como Funciona o Radar Beta</h2>
+          <p>Entregamos exatamente o que está listado abaixo, sem contratos de fidelidade e sem cobranças escondidas.</p>
+        </div>
+      </div>
+      <div class="pricing-grid">
+        <div class="plan">
+          <div>
+            <h3>Consulta Web Aberta</h3>
+            <div class="plan-price">R$ 0 <span>/ livre</span></div>
+            <ul>
+              <li>Acesso ao painel web acima atualizado diariamente</li>
+              <li>Filtro por palavra-chave, nicho, estado (UF) e modalidade</li>
+              <li>Link direto para o edital oficial no PNCP</li>
+              <li>Sem cadastro e sem cartão</li>
+            </ul>
+          </div>
+          <a href="#radar" class="btn btn-outline">Usar Painel Agora</a>
+        </div>
+        <div class="plan featured">
+          <div>
+            <span class="pill mod" style="margin-bottom:8px;display:inline-block;">Teste grátis de 14 dias</span>
+            <h3>Boletim Filtrado (Beta)</h3>
+            <div class="plan-price">R$ 67 <span>/ mês após teste</span></div>
+            <ul>
+              <li>14 dias grátis para testar sem compromisso nem cartão</li>
+              <li>Filtro personalizado com até 10 palavras-chave do seu ramo</li>
+              <li>Envio diário em dias úteis por E-mail (ou WhatsApp Business após ativação)</li>
+              <li>Fonte: API pública do PNCP (Pregão Eletrônico e Dispensa civil)</li>
+              <li>Cancelamento livre a qualquer momento, sem multa</li>
+            </ul>
+          </div>
+          <a href="#teste" class="btn btn-primary">Solicitar 14 Dias Grátis</a>
+        </div>
+      </div>
+      <p style="color:var(--muted);font-size:0.82rem;margin-top:14px;">
+        <strong>Aviso importante:</strong> O Radar PNCP Express é uma ferramenta informativa de apoio baseada exclusivamente nos dados públicos disponibilizados pela API oficial do PNCP (amostragem diária de contratações civis abertas, sem cobertura de portais privados nem órgãos militares/segurança pública). A conferência integral do edital, anexos, prazos, retificações e envio de propostas no portal oficial é de responsabilidade exclusiva da empresa participante.
+      </p>
+    </section>
+
+    <section class="section" id="teste">
+      <div class="lead-box">
+        <div>
+          <h2 style="margin-bottom:10px;">Quer testar o boletim filtrado por 14 dias grátis?</h2>
+          <p style="color:#d1fae5;font-size:0.95rem;">Preencha os dados do seu segmento abaixo. O botão gera seu pedido formatado para você enviar no nosso canal comercial assim que preferir — sem cobrança automática e sem compromisso.</p>
+        </div>
+        <form class="lead-form" id="formLead">
+          <input type="text" id="leadEmpresa" placeholder="Nome da empresa ou seu nome" required />
+          <input type="text" id="leadNicho" placeholder="O que sua empresa vende? (ex.: informática, limpeza, peças)" required />
+          <input type="text" id="leadUF" placeholder="Estados de interesse (ex.: SC, PR, RS ou Brasil)" required />
+          <input type="text" id="leadContato" placeholder="Seu E-mail comercial para receber o boletim" required />
+          <button type="submit" class="btn btn-primary">Copiar Pedido de Teste Grátis (14 dias)</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Radar PNCP Express — Serviço independente de consulta e organização de dados públicos da API aberta do Portal Nacional de Contratações Públicas (pncp.gov.br). Sem vínculo com órgãos públicos. Não realiza assessoria jurídica nem garante vitória em licitações.
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Copiado!</div>
+
+  <script>
+    let todasOportunidades = [];
+
+    const fmtBRL = (v) => {
+      if (!v || v <= 0) return 'Ver edital';
+      return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+    };
+
+    const showToast = (msg) => {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 2600);
+    };
+
+    function copiarResumo(op) {
+      const texto = `🚨 *Oportunidade PNCP (${op.uf})*\n*Órgão:* ${op.orgao}\n*Modalidade:* ${op.modalidade}\n*Valor Estimado:* ${fmtBRL(op.valor_estimado)}\n*Encerramento:* ${op.encerramento}\n*Objeto:* ${op.objeto}\n*Link oficial:* ${op.link_pncp}`;
+      navigator.clipboard.writeText(texto).then(() => showToast('Resumo estilo WhatsApp copiado!'));
+    }
+
+    function renderizar() {
+      const q = document.getElementById('buscaTexto').value.trim().toLowerCase();
+      const nicho = document.getElementById('filtroNicho').value;
+      const uf = document.getElementById('filtroUF').value;
+      const mod = document.getElementById('filtroModalidade').value;
+
+      const filtradas = todasOportunidades.filter((o) => {
+        if (nicho && o.nicho !== nicho) return false;
+        if (uf && o.uf !== uf) return false;
+        if (mod && !o.modalidade.toLowerCase().includes(mod.toLowerCase())) return false;
+        if (q && !(o.objeto + ' ' + o.orgao + ' ' + o.municipio + ' ' + o.nicho).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById('contadorResultados').textContent = `${filtradas.length} oportunidades encontradas`;
+      const container = document.getElementById('listaCards');
+      container.innerHTML = '';
+
+      if (!filtradas.length) {
+        container.innerHTML = '<div class="card"><div>Nenhuma oportunidade com esses filtros nesta amostra. Tente limpar os filtros ou buscar outro termo.</div></div>';
+        return;
+      }
+
+      filtradas.slice(0, 30).forEach((op) => {
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.innerHTML = `
+          <div>
+            <div class="card-meta">
+              <span class="pill mod">${op.modalidade}</span>
+              <span class="pill nicho">${op.nicho}</span>
+              <span class="pill">${op.municipio ? op.municipio + '/' : ''}${op.uf || 'BR'}</span>
+              <span class="pill prazo">Fecha: ${op.encerramento}</span>
+            </div>
+            <h3>${op.orgao}</h3>
+            <p class="card-obj">${op.objeto}</p>
+          </div>
+          <div class="card-right">
+            <div>
+              <div class="price-label">Valor estimado</div>
+              <div class="price">${fmtBRL(op.valor_estimado)}</div>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-outline btn-copy" style="padding:7px 12px;font-size:0.8rem;">Copiar WhatsApp</button>
+              <a class="btn btn-primary" style="padding:7px 12px;font-size:0.8rem;" href="${op.link_pncp}" target="_blank" rel="noopener">Abrir PNCP</a>
+            </div>
+          </div>
+        `;
+        div.querySelector('.btn-copy').addEventListener('click', () => copiarResumo(op));
+        container.appendChild(div);
+      });
+    }
+
+    async function init() {
+      try {
+        const res = await fetch('./dados_licitacoes.json');
+        const data = await res.json();
+        todasOportunidades = data.oportunidades || [];
+
+        document.getElementById('kpiTotal').textContent = data.total_oportunidades || 0;
+        const soma = todasOportunidades.reduce((acc, o) => acc + (Number(o.valor_estimado) || 0), 0);
+        document.getElementById('kpiValor').textContent = soma >= 1e6 ? `R$ ${(soma / 1e6).toFixed(1)}M` : fmtBRL(soma);
+        document.getElementById('kpiData').textContent = data.atualizado_em || '--';
+
+        const nichos = [...new Set(todasOportunidades.map(o => o.nicho))].sort();
+        const ufs = [...new Set(todasOportunidades.map(o => o.uf).filter(Boolean))].sort();
+
+        const selNicho = document.getElementById('filtroNicho');
+        nichos.forEach(n => { const opt = document.createElement('option'); opt.value = n; opt.textContent = n; selNicho.appendChild(opt); });
+
+        const selUF = document.getElementById('filtroUF');
+        ufs.forEach(u => { const opt = document.createElement('option'); opt.value = u; opt.textContent = u; selUF.appendChild(opt); });
+
+        renderizar();
+      } catch (err) {
+        document.getElementById('listaCards').innerHTML = '<div class="card"><div>Execute <code>python3 coletor_pncp.py</code> para atualizar os dados reais do PNCP.</div></div>';
+      }
+    }
+
+    ['buscaTexto', 'filtroNicho', 'filtroUF', 'filtroModalidade'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderizar);
+      document.getElementById(id).addEventListener('change', renderizar);
+    });
+    document.getElementById('btnLimpar').addEventListener('click', () => {
+      ['buscaTexto', 'filtroNicho', 'filtroUF', 'filtroModalidade'].forEach(id => document.getElementById(id).value = '');
+      renderizar();
+    });
+
+    // Configure abaixo seu WhatsApp Business dedicado (ex: '5548999999999') ou e-mail comercial dedicado
+    const WHATSAPP_COMERCIAL = '';
+    const EMAIL_COMERCIAL = '';
+    document.getElementById('formLead').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const emp = document.getElementById('leadEmpresa').value;
+      const nic = document.getElementById('leadNicho').value;
+      const uf = document.getElementById('leadUF').value;
+      const cont = document.getElementById('leadContato').value;
+      const textoLimpo = `Pedido de Teste Grátis (14 dias) - Radar PNCP Express\nEmpresa: ${emp}\nSegmento: ${nic}\nUFs: ${uf}\nE-mail: ${cont}`;
+      if (WHATSAPP_COMERCIAL) {
+        window.open(`https://wa.me/${WHATSAPP_COMERCIAL}?text=${encodeURIComponent(textoLimpo)}`, '_blank');
+      } else if (EMAIL_COMERCIAL) {
+        window.location.href = `mailto:${EMAIL_COMERCIAL}?subject=${encodeURIComponent('Teste Grátis 14 dias - Radar PNCP Express')}&body=${encodeURIComponent(textoLimpo)}`;
+      } else {
+        navigator.clipboard.writeText(textoLimpo).then(() => showToast('Pedido copiado! Envie pelo nosso canal oficial de atendimento.'));
+      }
+    });
+
+    init();
+  </script>
+</body>
+</html>

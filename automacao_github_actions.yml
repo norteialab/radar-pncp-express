@@ -1,0 +1,36 @@
+name: Atualizar Radar PNCP Diariamente
+
+on:
+  schedule:
+    # Todo dia às 07:00 horário de Brasília (10:00 UTC)
+    - cron: '0 10 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar requests
+        run: pip install requests
+
+      - name: Coletar licitações abertas do PNCP
+        run: python3 coletor_pncp.py
+
+      - name: Salvar e publicar atualização automática
+        run: |
+          git config user.name "Radar PNCP Bot"
+          git config user.email "bot@radar-pncp-express.local"
+          git add site/dados_licitacoes.json docs/dados_licitacoes.json boletins/
+          git diff --staged --quiet || git commit -m "chore: atualizar licitacoes abertas PNCP $(date +'%Y-%m-%d')"
+          git push
