@@ -93,7 +93,7 @@ def formatar_boletim(cliente: dict, ops: list[dict]) -> tuple[str, str]:
         ])
     linhas.extend([
         "---",
-        "Radar PNCP Express (Norteia Lab) • contato.norteialab+radar@gmail.com",
+        "Radar PNCP • Atendimento: contato.norteialab@gmail.com",
         "Aviso: Boletim informativo baseado na API aberta do PNCP. Confira sempre edital completo, anexos e prazos diretamente no portal oficial.",
     ])
     return assunto, "\n".join(linhas)
@@ -109,7 +109,7 @@ def enviar_email_smtp(destinatario: str, assunto: str, corpo: str) -> None:
     msg["Subject"] = assunto
     msg["From"] = f"Radar PNCP Express <{smtp_user}>"
     msg["To"] = destinatario
-    msg["Reply-To"] = "contato.norteialab+radar@gmail.com"
+    msg["Reply-To"] = "contato.norteialab@gmail.com"
     msg.set_content(corpo)
 
     with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=20) as server:

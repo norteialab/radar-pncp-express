@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Radar PNCP Express — Licitações Abertas Mastigadas no Seu WhatsApp</title>
+  <title>Radar PNCP — Licitações Abertas para Pequenas Empresas</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -13,76 +13,64 @@
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #10b981;
-      --accent-dark: #059669;
       --warn: #f59e0b;
       --blue: #38bdf8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
+      background: var(--bg); color: var(--text); line-height: 1.55;
     }
     .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
     header {
-      border-bottom: 1px solid var(--border);
-      background: rgba(11, 17, 32, 0.92);
+      border-bottom: 1px solid var(--border); background: rgba(11, 17, 32, 0.92);
       position: sticky; top: 0; z-index: 20; backdrop-filter: blur(8px);
     }
-    .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 68px; gap: 16px;
-    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; }
-    .brand-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    .brand-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
     .nav-links { display: flex; gap: 20px; align-items: center; }
     .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 500; }
     .nav-links a:hover { color: var(--text); }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 0.92rem;
-      border: none; cursor: pointer; text-decoration: none; transition: 0.18s ease;
+      padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 0.92rem;
+      border: none; cursor: pointer; text-decoration: none; transition: 0.16s ease;
     }
     .btn-primary { background: var(--accent); color: #052e16; }
     .btn-primary:hover { background: #34d399; transform: translateY(-1px); }
     .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
     .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
 
-    .hero {
-      padding: 56px 0 36px;
-      display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 32px; align-items: center;
-    }
+    .hero { padding: 52px 0 32px; display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 32px; align-items: center; }
     .badge {
       display: inline-flex; align-items: center; gap: 8px;
       background: rgba(16, 185, 129, 0.12); color: var(--accent);
       border: 1px solid rgba(16, 185, 129, 0.35);
-      padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
-      margin-bottom: 16px;
+      padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; margin-bottom: 14px;
     }
-    h1 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 16px; }
-    .hero p { color: var(--muted); font-size: 1.05rem; max-width: 600px; margin-bottom: 24px; }
+    h1 { font-size: clamp(1.9rem, 3.6vw, 2.85rem); line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 14px; }
+    .hero p { color: var(--muted); font-size: 1.04rem; max-width: 600px; margin-bottom: 22px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
     .kpi-panel {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
     }
     .kpi { background: var(--surface-2); border-radius: 12px; padding: 14px; }
-    .kpi-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
     .kpi-value { font-size: 1.45rem; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
     .kpi-value.green { color: var(--accent); }
-    .kpi-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .kpi-sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
 
-    .section { padding: 34px 0; }
-    .section-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .section { padding: 32px 0; }
+    .section-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
     .section-header h2 { font-size: 1.45rem; letter-spacing: -0.02em; }
     .section-header p { color: var(--muted); font-size: 0.92rem; }
 
     .filters {
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 16px; display: grid; grid-template-columns: 2fr 1.2fr 0.8fr 1.1fr auto; gap: 12px;
-      margin-bottom: 18px;
+      padding: 16px; display: grid; grid-template-columns: 2fr 1.2fr 0.8fr 1.1fr auto; gap: 12px; margin-bottom: 18px;
     }
     input, select {
       background: var(--bg); color: var(--text); border: 1px solid var(--border);
@@ -93,8 +81,7 @@
     .cards { display: grid; gap: 12px; }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 18px; display: grid; grid-template-columns: 1fr auto; gap: 16px;
-      transition: border-color 0.15s ease;
+      padding: 18px; display: grid; grid-template-columns: 1fr auto; gap: 16px; transition: border-color 0.15s ease;
     }
     .card:hover { border-color: #3b4d6b; }
     .card-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
@@ -106,19 +93,18 @@
     .pill.mod { background: rgba(16, 185, 129, 0.12); color: var(--accent); border-color: rgba(16, 185, 129, 0.3); }
     .pill.prazo { background: rgba(245, 158, 11, 0.12); color: var(--warn); border-color: rgba(245, 158, 11, 0.3); }
     .card h3 { font-size: 1rem; margin-bottom: 6px; color: #fff; }
-    .card-obj { color: var(--muted); font-size: 0.9rem; margin-bottom: 8px; }
+    .card-obj { color: var(--muted); font-size: 0.9rem; }
     .card-right { text-align: right; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; min-width: 180px; }
     .price { font-size: 1.15rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
     .price-label { font-size: 0.74rem; color: var(--muted); }
     .card-actions { display: flex; gap: 8px; margin-top: 10px; }
 
-    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 16px; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-top: 16px; }
     .plan {
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
       display: flex; flex-direction: column; justify-content: space-between;
     }
     .plan.featured { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.25); }
-    .plan h3 { font-size: 1.15rem; margin-bottom: 6px; }
     .plan-price { font-size: 2rem; font-weight: 800; margin: 10px 0; font-variant-numeric: tabular-nums; }
     .plan-price span { font-size: 0.9rem; font-weight: 400; color: var(--muted); }
     .plan ul { list-style: none; margin: 14px 0 22px; display: grid; gap: 8px; color: var(--muted); font-size: 0.92rem; }
@@ -130,13 +116,23 @@
       display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: center;
     }
     .lead-form { display: grid; gap: 10px; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: none; align-items: center; justify-content: center; z-index: 60; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; max-width: 520px; width: 100%;
+    }
+    .modal pre {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+      white-space: pre-wrap; font-size: 0.84rem; color: #e2e8f0; margin: 12px 0;
+    }
     .toast {
       position: fixed; bottom: 20px; right: 20px; background: var(--accent); color: #052e16;
-      padding: 12px 18px; border-radius: 10px; font-weight: 700; display: none; z-index: 50;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      padding: 12px 18px; border-radius: 10px; font-weight: 700; display: none; z-index: 70;
     }
-    footer { border-top: 1px solid var(--border); padding: 26px 0; color: var(--muted); font-size: 0.85rem; margin-top: 40px; }
-
+    footer { border-top: 1px solid var(--border); padding: 24px 0; color: var(--muted); font-size: 0.82rem; margin-top: 36px; }
     @media (max-width: 900px) {
       .hero, .lead-box { grid-template-columns: 1fr; }
       .filters { grid-template-columns: 1fr; }
@@ -148,9 +144,9 @@
 <body>
   <header>
     <div class="container nav">
-      <div class="brand"><span class="brand-dot"></span> Radar PNCP Express</div>
+      <div class="brand"><span class="brand-dot"></span> Radar PNCP</div>
       <div class="nav-links">
-        <a href="#radar">Radar ao Vivo</a>
+        <a href="#radar">Oportunidades</a>
         <a href="#planos">Planos</a>
         <a href="#teste" class="btn btn-primary">Testar 14 Dias Grátis</a>
       </div>
@@ -160,34 +156,34 @@
   <main class="container">
     <section class="hero">
       <div>
-        <div class="badge">● Versão Beta • Dados públicos da API oficial do PNCP</div>
-        <h1>Acompanhe licitações abertas do PNCP filtradas por nicho e estado, sem pagar mensalidades caras.</h1>
-        <p>Nosso coletor consulta diariamente a API pública do Portal Nacional de Contratações Públicas (Pregões Eletrônicos e Dispensas abertas), organiza por segmento civil e disponibiliza os links oficiais de forma simples para pequenas empresas.</p>
+        <div class="badge">● Atualização diária • API Oficial do PNCP</div>
+        <h1>Encontre licitações abertas para sua empresa em segundos.</h1>
+        <p>Filtre Pregões Eletrônicos e Dispensas de Licitação do Portal Nacional de Contratações Públicas por segmento e estado, sem mensalidades caras nem contratos anuais.</p>
         <div class="hero-actions">
-          <a href="#radar" class="btn btn-primary">Explorar Radar Gratuito Agora</a>
-          <a href="#planos" class="btn btn-outline">Ver Como Funciona o Beta</a>
+          <a href="#radar" class="btn btn-primary">Consultar Licitações Agora</a>
+          <a href="#teste" class="btn btn-outline">Receber Boletim por 14 Dias Grátis</a>
         </div>
       </div>
       <div class="kpi-panel">
         <div class="kpi">
-          <div class="kpi-label">Editais Capturados</div>
+          <div class="kpi-label">Editais Abertos</div>
           <div class="kpi-value green" id="kpiTotal">--</div>
-          <div class="kpi-sub">Com prazo aberto agora</div>
+          <div class="kpi-sub">Na coleta mais recente</div>
         </div>
         <div class="kpi">
           <div class="kpi-label">Volume Estimado</div>
           <div class="kpi-value" id="kpiValor">--</div>
-          <div class="kpi-sub">Nesta amostra ativa</div>
+          <div class="kpi-sub">Soma das oportunidades</div>
         </div>
         <div class="kpi">
-          <div class="kpi-label">Última Varredura</div>
+          <div class="kpi-label">Atualizado em</div>
           <div class="kpi-value" style="font-size:1.05rem" id="kpiData">--</div>
-          <div class="kpi-sub">API Oficial PNCP</div>
+          <div class="kpi-sub">Fonte: pncp.gov.br</div>
         </div>
         <div class="kpi">
-          <div class="kpi-label">Economia vs. Mercado</div>
-          <div class="kpi-value green">Até 70%</div>
-          <div class="kpi-sub">Sem fidelidade anual</div>
+          <div class="kpi-label">Sem Fidelidade</div>
+          <div class="kpi-value green">14 dias</div>
+          <div class="kpi-sub">Teste grátis sem cartão</div>
         </div>
       </div>
     </section>
@@ -195,15 +191,15 @@
     <section class="section" id="radar">
       <div class="section-header">
         <div>
-          <h2>Radar Ao Vivo — Oportunidades Abertas</h2>
-          <p>Teste gratuitamente filtrando por produto, nicho, estado ou modalidade. Clique em "Copiar resumo WhatsApp" para ver como o alerta chega ao assinante.</p>
+          <h2>Oportunidades Abertas Agora</h2>
+          <p>Busque por produto, segmento ou estado e abra o edital diretamente no portal oficial do PNCP.</p>
         </div>
         <div id="contadorResultados" style="color: var(--accent); font-weight: 700; font-size: 0.92rem;"></div>
       </div>
 
       <div class="filters">
-        <input type="text" id="buscaTexto" placeholder="Buscar palavra-chave (ex.: notebook, limpeza, merenda, ar condicionado...)" />
-        <select id="filtroNicho"><option value="">Todos os nichos</option></select>
+        <input type="text" id="buscaTexto" placeholder="Buscar palavra-chave (ex.: notebook, limpeza, merenda, manutenção...)" />
+        <select id="filtroNicho"><option value="">Todos os segmentos</option></select>
         <select id="filtroUF"><option value="">Todas as UFs</option></select>
         <select id="filtroModalidade">
           <option value="">Todas modalidades</option>
@@ -214,96 +210,101 @@
       </div>
 
       <div class="cards" id="listaCards">
-        <div class="card"><div>Carregando oportunidades oficiais do PNCP...</div></div>
+        <div class="card"><div>Carregando licitações abertas...</div></div>
       </div>
     </section>
 
     <section class="section" id="planos">
       <div class="section-header">
         <div>
-          <h2>Transparência Total — Como Funciona o Radar Beta</h2>
-          <p>Entregamos exatamente o que está listado abaixo, sem contratos de fidelidade e sem cobranças escondidas.</p>
+          <h2>Planos Simples para PMEs</h2>
+          <p>Comece gratuitamente no painel ou teste o boletim filtrado por 14 dias sem compromisso.</p>
         </div>
       </div>
       <div class="pricing-grid">
         <div class="plan">
           <div>
-            <h3>Consulta Web Aberta</h3>
+            <h3>Painel Web Aberto</h3>
             <div class="plan-price">R$ 0 <span>/ livre</span></div>
             <ul>
-              <li>Acesso ao painel web acima atualizado diariamente</li>
-              <li>Filtro por palavra-chave, nicho, estado (UF) e modalidade</li>
-              <li>Link direto para o edital oficial no PNCP</li>
-              <li>Sem cadastro e sem cartão</li>
+              <li>Consulta direta às oportunidades capturadas no painel</li>
+              <li>Filtro por palavra-chave, segmento, UF e modalidade</li>
+              <li>Acesso direto ao link oficial no PNCP</li>
+              <li>Sem cadastro obrigatório</li>
             </ul>
           </div>
           <a href="#radar" class="btn btn-outline">Usar Painel Agora</a>
         </div>
         <div class="plan featured">
           <div>
-            <span class="pill mod" style="margin-bottom:8px;display:inline-block;">Teste grátis de 14 dias</span>
-            <h3>Boletim Filtrado (Beta)</h3>
+            <span class="pill mod" style="margin-bottom:8px;display:inline-block;">14 dias grátis • Sem cartão</span>
+            <h3>Boletim Filtrado Diário</h3>
             <div class="plan-price">R$ 67 <span>/ mês após teste</span></div>
             <ul>
-              <li>14 dias grátis para testar sem compromisso nem cartão</li>
-              <li>Filtro personalizado com até 10 palavras-chave do seu ramo</li>
-              <li>Envio diário em dias úteis por E-mail (ou WhatsApp Business após ativação)</li>
-              <li>Fonte: API pública do PNCP (Pregão Eletrônico e Dispensa civil)</li>
-              <li>Cancelamento livre a qualquer momento, sem multa</li>
+              <li>Até 10 palavras-chave do seu ramo de atuação</li>
+              <li>Filtro pelos estados (UFs) onde sua empresa entrega</li>
+              <li>Boletim organizado em dias úteis direto no seu e-mail</li>
+              <li>Sem repetição de editais já enviados</li>
+              <li>Cancelamento imediato, sem multa nem fidelidade</li>
             </ul>
           </div>
-          <a href="#teste" class="btn btn-primary">Solicitar 14 Dias Grátis</a>
+          <a href="#teste" class="btn btn-primary">Ativar 14 Dias Grátis</a>
         </div>
       </div>
-      <p style="color:var(--muted);font-size:0.82rem;margin-top:14px;">
-        <strong>Aviso importante:</strong> O Radar PNCP Express é uma ferramenta informativa de apoio baseada exclusivamente nos dados públicos disponibilizados pela API oficial do PNCP (amostragem diária de contratações civis abertas, sem cobertura de portais privados nem órgãos militares/segurança pública). A conferência integral do edital, anexos, prazos, retificações e envio de propostas no portal oficial é de responsabilidade exclusiva da empresa participante.
-      </p>
     </section>
 
     <section class="section" id="teste">
       <div class="lead-box">
         <div>
-          <h2 style="margin-bottom:10px;">Quer testar o boletim filtrado por 14 dias grátis?</h2>
-          <p style="color:#d1fae5;font-size:0.95rem;">Preencha os dados do seu segmento abaixo. O botão gera seu pedido formatado para você enviar no nosso canal comercial assim que preferir — sem cobrança automática e sem compromisso.</p>
+          <h2 style="margin-bottom:10px;">Ative 14 dias grátis do Boletim Filtrado</h2>
+          <p style="color:#d1fae5;font-size:0.95rem;">Informe o segmento da sua empresa e os estados desejados para receber a seleção de oportunidades diretamente no seu e-mail.</p>
         </div>
         <form class="lead-form" id="formLead">
-          <input type="text" id="leadEmpresa" placeholder="Nome da empresa ou seu nome" required />
-          <input type="text" id="leadNicho" placeholder="O que sua empresa vende? (ex.: informática, limpeza, peças)" required />
+          <input type="text" id="leadEmpresa" placeholder="Nome da empresa ou responsável" required />
+          <input type="text" id="leadNicho" placeholder="Produtos/serviços (ex.: informática, limpeza, peças)" required />
           <input type="text" id="leadUF" placeholder="Estados de interesse (ex.: SC, PR, RS ou Brasil)" required />
-          <input type="text" id="leadContato" placeholder="Seu E-mail comercial para receber o boletim" required />
-          <button type="submit" class="btn btn-primary">Enviar Pedido de Teste Grátis por E-mail</button>
-          <p style="font-size:0.78rem;color:#a7f3d0;text-align:center;">Atendimento oficial: <strong>contato.norteialab+radar@gmail.com</strong></p>
+          <input type="email" id="leadContato" placeholder="E-mail para receber o boletim" required />
+          <button type="submit" class="btn btn-primary">Solicitar 14 Dias Grátis</button>
         </form>
       </div>
     </section>
   </main>
 
+  <div class="modal-backdrop" id="modalLead">
+    <div class="modal">
+      <h3 style="margin-bottom:8px;">Pedido de Teste Grátis Pronto!</h3>
+      <p style="color:var(--muted);font-size:0.9rem;">Envie os dados abaixo para nosso atendimento em <strong id="emailExibido">contato.norteialab@gmail.com</strong> (ou clique para abrir seu app de e-mail):</p>
+      <pre id="textoPedidoModal"></pre>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;">
+        <button class="btn btn-outline" id="btnCopiarPedido">Copiar Texto</button>
+        <a class="btn btn-primary" id="btnAbrirEmail" href="#">Abrir no E-mail</a>
+        <button class="btn btn-outline" id="btnFecharModal">Fechar</button>
+      </div>
+    </div>
+  </div>
+
   <footer>
     <div class="container">
-      Radar PNCP Express (Norteia Lab) • Contato: contato.norteialab+radar@gmail.com — Serviço independente de consulta e organização de dados públicos da API aberta do Portal Nacional de Contratações Públicas (pncp.gov.br). Sem vínculo com órgãos públicos. Não realiza assessoria jurídica nem garante vitória em licitações.
+      Radar PNCP • Atendimento: <strong>contato.norteialab@gmail.com</strong> — Serviço informativo independente baseado nos dados abertos da API do Portal Nacional de Contratações Públicas (pncp.gov.br), voltado a contratações civis. A conferência integral de editais, anexos, prazos e envio de propostas nos portais oficiais é de responsabilidade exclusiva da empresa participante.
     </div>
   </footer>
 
   <div class="toast" id="toast">Copiado!</div>
 
   <script>
+    const EMAIL_ATENDIMENTO = 'contato.norteialab@gmail.com';
     let todasOportunidades = [];
 
-    const fmtBRL = (v) => {
-      if (!v || v <= 0) return 'Ver edital';
-      return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
-    };
-
+    const fmtBRL = (v) => (!v || v <= 0) ? 'Ver edital' : v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
     const showToast = (msg) => {
       const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.style.display = 'block';
+      t.textContent = msg; t.style.display = 'block';
       setTimeout(() => { t.style.display = 'none'; }, 2600);
     };
 
     function copiarResumo(op) {
-      const texto = `🚨 *Oportunidade PNCP (${op.uf})*\n*Órgão:* ${op.orgao}\n*Modalidade:* ${op.modalidade}\n*Valor Estimado:* ${fmtBRL(op.valor_estimado)}\n*Encerramento:* ${op.encerramento}\n*Objeto:* ${op.objeto}\n*Link oficial:* ${op.link_pncp}`;
-      navigator.clipboard.writeText(texto).then(() => showToast('Resumo estilo WhatsApp copiado!'));
+      const texto = `Oportunidade PNCP (${op.uf})\nÓrgão: ${op.orgao}\nModalidade: ${op.modalidade}\nValor Estimado: ${fmtBRL(op.valor_estimado)}\nEncerramento: ${op.encerramento}\nObjeto: ${op.objeto}\nLink oficial: ${op.link_pncp}`;
+      navigator.clipboard.writeText(texto).then(() => showToast('Resumo da licitação copiado!'));
     }
 
     function renderizar() {
@@ -325,7 +326,7 @@
       container.innerHTML = '';
 
       if (!filtradas.length) {
-        container.innerHTML = '<div class="card"><div>Nenhuma oportunidade com esses filtros nesta amostra. Tente limpar os filtros ou buscar outro termo.</div></div>';
+        container.innerHTML = '<div class="card"><div>Nenhuma oportunidade com esses filtros no momento. Tente limpar os filtros ou buscar outro termo.</div></div>';
         return;
       }
 
@@ -349,7 +350,7 @@
               <div class="price">${fmtBRL(op.valor_estimado)}</div>
             </div>
             <div class="card-actions">
-              <button class="btn btn-outline btn-copy" style="padding:7px 12px;font-size:0.8rem;">Copiar WhatsApp</button>
+              <button class="btn btn-outline btn-copy" style="padding:7px 12px;font-size:0.8rem;">Copiar Resumo</button>
               <a class="btn btn-primary" style="padding:7px 12px;font-size:0.8rem;" href="${op.link_pncp}" target="_blank" rel="noopener">Abrir PNCP</a>
             </div>
           </div>
@@ -364,7 +365,6 @@
         const res = await fetch('./dados_licitacoes.json');
         const data = await res.json();
         todasOportunidades = data.oportunidades || [];
-
         document.getElementById('kpiTotal').textContent = data.total_oportunidades || 0;
         const soma = todasOportunidades.reduce((acc, o) => acc + (Number(o.valor_estimado) || 0), 0);
         document.getElementById('kpiValor').textContent = soma >= 1e6 ? `R$ ${(soma / 1e6).toFixed(1)}M` : fmtBRL(soma);
@@ -372,16 +372,13 @@
 
         const nichos = [...new Set(todasOportunidades.map(o => o.nicho))].sort();
         const ufs = [...new Set(todasOportunidades.map(o => o.uf).filter(Boolean))].sort();
-
         const selNicho = document.getElementById('filtroNicho');
         nichos.forEach(n => { const opt = document.createElement('option'); opt.value = n; opt.textContent = n; selNicho.appendChild(opt); });
-
         const selUF = document.getElementById('filtroUF');
         ufs.forEach(u => { const opt = document.createElement('option'); opt.value = u; opt.textContent = u; selUF.appendChild(opt); });
-
         renderizar();
-      } catch (err) {
-        document.getElementById('listaCards').innerHTML = '<div class="card"><div>Execute <code>python3 coletor_pncp.py</code> para atualizar os dados reais do PNCP.</div></div>';
+      } catch (_) {
+        document.getElementById('listaCards').innerHTML = '<div class="card"><div>Não foi possível carregar os editais agora. Tente atualizar a página.</div></div>';
       }
     }
 
@@ -394,24 +391,23 @@
       renderizar();
     });
 
-    // Canais comerciais oficiais (Norteia Lab)
-    const WHATSAPP_COMERCIAL = '';
-    const EMAIL_COMERCIAL = 'contato.norteialab+radar@gmail.com';
+    let ultimoPedido = '';
     document.getElementById('formLead').addEventListener('submit', (e) => {
       e.preventDefault();
       const emp = document.getElementById('leadEmpresa').value;
       const nic = document.getElementById('leadNicho').value;
       const uf = document.getElementById('leadUF').value;
       const cont = document.getElementById('leadContato').value;
-      const textoLimpo = `Pedido de Teste Grátis (14 dias) - Radar PNCP Express\nEmpresa: ${emp}\nSegmento: ${nic}\nUFs: ${uf}\nE-mail: ${cont}`;
-      navigator.clipboard.writeText(textoLimpo).catch(() => {});
-      if (WHATSAPP_COMERCIAL) {
-        window.open(`https://wa.me/${WHATSAPP_COMERCIAL}?text=${encodeURIComponent(textoLimpo)}`, '_blank');
-      } else if (EMAIL_COMERCIAL) {
-        showToast('Abrindo seu e-mail (texto também copiado caso prefira colar manualmente)!');
-        window.location.href = `mailto:${EMAIL_COMERCIAL}?subject=${encodeURIComponent('Teste Grátis 14 dias - Radar PNCP Express')}&body=${encodeURIComponent(textoLimpo)}`;
-      }
+      ultimoPedido = `Solicitação de Teste Grátis (14 dias) — Radar PNCP\nEmpresa: ${emp}\nSegmento: ${nic}\nEstados (UFs): ${uf}\nE-mail: ${cont}`;
+      document.getElementById('textoPedidoModal').textContent = ultimoPedido;
+      document.getElementById('btnAbrirEmail').href = `mailto:${EMAIL_ATENDIMENTO}?subject=${encodeURIComponent('Teste Grátis 14 dias - Radar PNCP')}&body=${encodeURIComponent(ultimoPedido)}`;
+      document.getElementById('modalLead').classList.add('open');
     });
+    document.getElementById('btnCopiarPedido').addEventListener('click', () => {
+      navigator.clipboard.writeText(ultimoPedido).then(() => showToast('Pedido copiado! Envie para ' + EMAIL_ATENDIMENTO));
+    });
+    document.getElementById('btnFecharModal').addEventListener('click', () => document.getElementById('modalLead').classList.remove('open'));
+    document.getElementById('modalLead').addEventListener('click', (e) => { if (e.target.id === 'modalLead') e.target.classList.remove('open'); });
 
     init();
   </script>
