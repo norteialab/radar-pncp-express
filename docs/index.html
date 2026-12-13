@@ -271,7 +271,8 @@
           <input type="text" id="leadNicho" placeholder="O que sua empresa vende? (ex.: informática, limpeza, peças)" required />
           <input type="text" id="leadUF" placeholder="Estados de interesse (ex.: SC, PR, RS ou Brasil)" required />
           <input type="text" id="leadContato" placeholder="Seu E-mail comercial para receber o boletim" required />
-          <button type="submit" class="btn btn-primary">Copiar Pedido de Teste Grátis (14 dias)</button>
+          <button type="submit" class="btn btn-primary">Enviar Pedido de Teste Grátis por E-mail</button>
+          <p style="font-size:0.78rem;color:#a7f3d0;text-align:center;">Atendimento oficial: <strong>contato.norteialab+radar@gmail.com</strong></p>
         </form>
       </div>
     </section>
@@ -279,7 +280,7 @@
 
   <footer>
     <div class="container">
-      Radar PNCP Express — Serviço independente de consulta e organização de dados públicos da API aberta do Portal Nacional de Contratações Públicas (pncp.gov.br). Sem vínculo com órgãos públicos. Não realiza assessoria jurídica nem garante vitória em licitações.
+      Radar PNCP Express (Norteia Lab) • Contato: contato.norteialab+radar@gmail.com — Serviço independente de consulta e organização de dados públicos da API aberta do Portal Nacional de Contratações Públicas (pncp.gov.br). Sem vínculo com órgãos públicos. Não realiza assessoria jurídica nem garante vitória em licitações.
     </div>
   </footer>
 
@@ -393,9 +394,9 @@
       renderizar();
     });
 
-    // Configure abaixo seu WhatsApp Business dedicado (ex: '5548999999999') ou e-mail comercial dedicado
+    // Canais comerciais oficiais (Norteia Lab)
     const WHATSAPP_COMERCIAL = '';
-    const EMAIL_COMERCIAL = '';
+    const EMAIL_COMERCIAL = 'contato.norteialab+radar@gmail.com';
     document.getElementById('formLead').addEventListener('submit', (e) => {
       e.preventDefault();
       const emp = document.getElementById('leadEmpresa').value;
@@ -403,12 +404,12 @@
       const uf = document.getElementById('leadUF').value;
       const cont = document.getElementById('leadContato').value;
       const textoLimpo = `Pedido de Teste Grátis (14 dias) - Radar PNCP Express\nEmpresa: ${emp}\nSegmento: ${nic}\nUFs: ${uf}\nE-mail: ${cont}`;
+      navigator.clipboard.writeText(textoLimpo).catch(() => {});
       if (WHATSAPP_COMERCIAL) {
         window.open(`https://wa.me/${WHATSAPP_COMERCIAL}?text=${encodeURIComponent(textoLimpo)}`, '_blank');
       } else if (EMAIL_COMERCIAL) {
+        showToast('Abrindo seu e-mail (texto também copiado caso prefira colar manualmente)!');
         window.location.href = `mailto:${EMAIL_COMERCIAL}?subject=${encodeURIComponent('Teste Grátis 14 dias - Radar PNCP Express')}&body=${encodeURIComponent(textoLimpo)}`;
-      } else {
-        navigator.clipboard.writeText(textoLimpo).then(() => showToast('Pedido copiado! Envie pelo nosso canal oficial de atendimento.'));
       }
     });
 

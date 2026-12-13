@@ -1,0 +1,16 @@
+[
+  {
+    "nome": "Exemplo - Distribuidora TI Sul",
+    "email": "contato.norteialab+teste@gmail.com",
+    "ativo": true,
+    "ufs": ["SC", "PR", "RS"],
+    "palavras_chave": ["notebook", "computador", "impressora", "toner", "informatica", "informática", "rede"]
+  },
+  {
+    "nome": "Exemplo - Limpeza & Higiene BR",
+    "email": "contato.norteialab+teste@gmail.com",
+    "ativo": true,
+    "ufs": [],
+    "palavras_chave": ["limpeza", "higiene", "detergente", "desinfetante", "saneante", "papel higienico"]
+  }
+]
